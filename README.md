@@ -77,9 +77,8 @@ bash install.sh
 ```
 
 With a display it opens a **graphical installer** (TTY interview if none) that asks
-where to install (your home directory, any custom path — admin-owned
-locations like `/opt` just prompt for your password via `sudo` — or
-system-wide) and whether you want a desktop icon. The desktop icon is marked
+where to install (your home directory, or system-wide `/opt` — the latter
+just prompts for your password via `sudo`) and whether you want a desktop icon. The desktop icon is marked
 trusted, so double-clicking it launches the clock directly, with no "allow
 launching" confirmation. Start-at-login is not part of the installer interview —
 use the program's own Settings → Misc toggle (or `--autostart` in scripts).

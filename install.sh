@@ -10,7 +10,7 @@
 #    · 源码检出（无二进制）→ 先编译（需要 Qt5 开发包，见 README），再安装
 #
 #  交互模式：在终端里直接运行（stdin 是 TTY 且不带任何参数）时进入问答：
-#     ① 安装位置：用户目录（默认）/ 自定义路径 / 系统目录 /opt
+#     ① 安装位置：用户目录（默认）/ 系统目录 /opt
 #        （没有写权限的目录会走 sudo，密码由 sudo 自己在终端提示）
 #     ② 是否放桌面图标（免「信任」确认，双击即可启动）
 #  开机自启动不在安装时询问（本项目非常驻类）：程序设置里自带「开机启动」
@@ -301,7 +301,6 @@ def dialog_install(app_name: str, ask_autostart: bool, ask_auto_update: bool) ->
     box.pack_start(Gtk.Label(label=T("安装位置", "Install location"), xalign=0), False, False, 0)
     loc_store = [
         ("user", T("用户目录 ~/.local/share/enum（默认）", "User ~/.local/share/enum (default)")),
-        ("custom", T("自定义路径", "Custom path")),
         ("system", T("系统 /opt/enum（需管理员）", "System /opt/enum (admin)")),
         ("inplace", T("开发树原地（不复制）", "In-place from source (no copy)")),
     ]
@@ -314,18 +313,6 @@ def dialog_install(app_name: str, ask_autostart: bool, ask_auto_update: bool) ->
         r._enum_key = key  # type: ignore[attr-defined]
         radios.append(r)
         box.pack_start(r, False, False, 0)
-
-    path_entry = Gtk.Entry()
-    path_entry.set_placeholder_text(T("自定义安装根路径…", "Custom install root…"))
-    path_entry.set_sensitive(False)
-    box.pack_start(path_entry, False, False, 0)
-
-    def on_loc_toggled(btn):
-        if btn.get_active():
-            path_entry.set_sensitive(btn._enum_key == "custom")  # type: ignore[attr-defined]
-
-    for r in radios:
-        r.connect("toggled", on_loc_toggled)
 
     chk_desk = Gtk.CheckButton(label=T("在桌面放图标", "Desktop icon"))
     chk_desk.set_active(True)
@@ -372,12 +359,11 @@ def dialog_install(app_name: str, ask_autostart: bool, ask_auto_update: bool) ->
         if r.get_active():
             mode = r._enum_key  # type: ignore[attr-defined]
             break
-    prefix = path_entry.get_text().strip() if mode == "custom" else ""
     emit(
         CANCELLED=0,
         MODE=("system" if mode == "system" else "user"),
         WANT_INPLACE=(1 if mode == "inplace" else 0),
-        PREFIX=prefix,
+        PREFIX="",
         WANT_DESKTOP_ICON=(1 if chk_desk.get_active() else 0),
         WANT_AUTOSTART=(1 if (ask_autostart and chk_auto.get_active()) else 0),
         WANT_AUTO_UPDATE=(1 if (not ask_auto_update or chk_upd.get_active()) else 0),
@@ -743,20 +729,13 @@ elif [ "$INTERACTIVE" = "1" ]; then
   echo ""
   say "安装位置：" "Install location:"
   say "  1) 用户程序目录 ~/.local/share/enum（默认）" "  1) User ~/.local/share/enum (default)"
-  say "  2) 自定义路径" "  2) Custom path"
-  say "  3) 系统目录 /opt/enum" "  3) System /opt/enum"
-  say "  4) 开发树原地" "  4) In-place from source"
-  printf '%s' "$(tr_ "请选择 [1/2/3/4]（回车=1）: " "Choose [1/2/3/4] (Enter=1): ")"
+  say "  2) 系统目录 /opt/enum" "  2) System /opt/enum"
+  say "  3) 开发树原地" "  3) In-place from source"
+  printf '%s' "$(tr_ "请选择 [1/2/3]（回车=1）: " "Choose [1/2/3] (Enter=1): ")"
   read -r _choice || _choice=""
   case "$_choice" in
-    2)
-      printf '%s' "$(tr_ "请输入安装路径: " "Install path: ")"
-      read -r _p || _p=""
-      case "$_p" in "~"|"~/"*) _p="$HOME${_p#\~}" ;; esac
-      if [ -n "$_p" ]; then PREFIX="$_p"; else say "未输入路径，改用用户目录。" "No path given, using user directory."; fi
-      ;;
-    3) MODE="system" ;;
-    4) WANT_INPLACE="1" ;;
+    2) MODE="system" ;;
+    3) WANT_INPLACE="1" ;;
     *) : ;;
   esac
   if [ "${ASK_AUTOSTART:-0}" = "1" ]; then
