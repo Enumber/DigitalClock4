@@ -1,5 +1,15 @@
 #!/bin/bash
 # ============================================================================
+# DEPRECATED: This file has been consolidated into digitalclock4.sh
+# 
+# This is the original install.sh, kept for reference only.
+# Please use: bash digitalclock4.sh
+# 
+# For running the program:  ./digitalclock4.sh [--autostart]
+# For installation:         bash digitalclock4.sh [options]
+# For help:                 bash digitalclock4.sh --help
+# ============================================================================
+# ============================================================================
 #  Digital Clock 4 · Linux 一键安装器 (install.sh)
 #  --------------------------------------------------------------------------
 #  说明：用户可见的帮助文本在下面的 usage() 里（中英双语）。本注释块是给

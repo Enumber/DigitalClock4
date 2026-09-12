@@ -22,7 +22,7 @@ installs with one command, ships the same skins and plugins the Windows build
 does, fixes a number of long-standing bugs, and never phones home.
 
 ```sh
-git clone https://github.com/Enumber/DigitalClock4.git && cd DigitalClock4 && bash install.sh
+git clone https://github.com/Enumber/DigitalClock4.git && cd DigitalClock4 && bash digitalclock4.sh
 ```
 
 ![screenshot](docs/screenshot-en.png)
@@ -73,7 +73,7 @@ and the workaround.
 ```sh
 git clone https://github.com/Enumber/DigitalClock4.git
 cd DigitalClock4
-bash install.sh
+bash digitalclock4.sh
 ```
 
 With a display it opens a **graphical installer** (TTY interview if none) that asks
@@ -83,7 +83,7 @@ trusted, so double-clicking it launches the clock directly, with no "allow
 launching" confirmation. Start-at-login is not part of the installer interview —
 use the program's own Settings → Misc toggle (or `--autostart` in scripts).
 
-Non-interactive use: `bash install.sh --system`, `--prefix DIR`, `--autostart`,
+Non-interactive use: `bash digitalclock4.sh --system`, `--prefix DIR`, `--autostart`,
 `--no-desktop-icon`, `--uninstall` (GUI confirmation when a display is available), `--help`.
 
 Build dependencies (Debian/Ubuntu; the installer builds from source
@@ -99,7 +99,7 @@ sudo apt-get install -y build-essential qtbase5-dev qtbase5-dev-tools \
 
 There is no in-app updater by design (see Features above) — 4.7.9 is the
 final 4.x release, so a version check has nothing to look for. To pick up
-fixes from this fork, `git pull` and run `bash install.sh` again; it detects
+fixes from this fork, `git pull` and run `bash digitalclock4.sh` again; it detects
 the running clock, stops it, replaces the files, and starts it back up.
 
 ## Help wanted

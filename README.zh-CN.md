@@ -20,7 +20,7 @@ Linux 侧的修复现在都发生在本仓库。** 本 fork 全新检出即可�
 自带与 Windows 版相同的皮肤和插件，修掉了若干长期存在的 bug，并且不会主动联网。
 
 ```sh
-git clone https://github.com/Enumber/DigitalClock4.git && cd DigitalClock4 && bash install.sh
+git clone https://github.com/Enumber/DigitalClock4.git && cd DigitalClock4 && bash digitalclock4.sh
 ```
 
 ![截图](docs/screenshot-zh.png)
@@ -62,7 +62,7 @@ git clone https://github.com/Enumber/DigitalClock4.git && cd DigitalClock4 && ba
 ```sh
 git clone https://github.com/Enumber/DigitalClock4.git
 cd DigitalClock4
-bash install.sh
+bash digitalclock4.sh
 ```
 
 安装器按系统语言说中文或英文，会依次询问：装到哪（用户目录、或系统级 `/opt`
@@ -70,7 +70,7 @@ bash install.sh
 确认框。开机自启动不在安装询问里：装完在程序的「设置 → 杂项」里打开即可
 （脚本化场景可用 `--autostart`）。
 
-非交互用法：`bash install.sh --system`、`--prefix 目录`、`--autostart`、
+非交互用法：`bash digitalclock4.sh --system`、`--prefix 目录`、`--autostart`、
 `--no-desktop-icon`、`--uninstall`（有显示器时弹出确认窗）、`--help`。
 
 编译依赖（Debian/Ubuntu；没有现成二进制时安装器会自动从源码编译）：
@@ -85,7 +85,7 @@ sudo apt-get install -y build-essential qtbase5-dev qtbase5-dev-tools \
 
 按设计**没有**程序内更新检查（见上面「功能」一节）——4.7.9 已是 4.x 最后一版，
 版本检查也没什么可查的了。想拿到本 fork 的新修复，`git pull` 后再跑一次
-`bash install.sh` 就行；它会自动检测到正在运行的时钟、退出旧版本、替换文件、
+`bash digitalclock4.sh` 就行；它会自动检测到正在运行的时钟、退出旧版本、替换文件、
 再重新拉起来。
 
 ## 帮忙一起维护
