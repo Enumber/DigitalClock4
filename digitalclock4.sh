@@ -624,8 +624,7 @@ enum_gui_eval() {
   rm -rf "$_tmpdir"
   [ "$_rc" = "0" ] || return "$_rc"
   while IFS= read -r _line; do
-    _line="${_line%$'
-'}"
+    _line="${_line%$'\r'}"
     case "$_line" in *=*) ;; *) continue ;; esac
     _key="${_line%%=*}"
     case "$_key" in ''|*[!A-Za-z0-9_]*) continue ;; esac
