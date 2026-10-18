@@ -724,7 +724,7 @@ enum_setup_acquire_lock() {
 }
 enum_is_dev_tree() {
   case "$SRC" in
-    */Enum\ Code/*) return 0 ;;
+    */Code/GitHub/*|*/Enum\ Code/*) return 0 ;;
   esac
   [ "${ENUM_DEV_TREE:-0}" = "1" ] && return 0
   return 1
@@ -762,7 +762,7 @@ fi
 if [ "$INTERACTIVE" = "1" ] && [ "$USE_GUI" = "1" ]; then
   if [ "$DO_UNINSTALL" = "1" ]; then
     _keep_ui=1
-    case "$SRC" in */Enum\ Code/*) _keep_ui=0 ;; esac
+    case "$SRC" in */Code/GitHub/*|*/Enum\ Code/*) _keep_ui=0 ;; esac
     [ "${ENUM_DEV_TREE:-0}" = "1" ] && _keep_ui=0
     if ! enum_gui_eval uninstall "$APP_NAME" "$_keep_ui"; then
       say "已取消。" "Cancelled."; exit 0
