@@ -871,6 +871,10 @@ if [ "$DO_UNINSTALL" = "1" ]; then
       say "已按 --keep-config 保留配置与数据。" "Kept config/data per --keep-config."
     fi
   fi
+  # 自启动项用的是程序自己认的文件名 digital_clock.desktop；它指向的程序已经删掉时一并清理
+  _as="$AUTOSTART_DIR/digital_clock.desktop"
+  _ab="$(sed -n 's/^Exec="\([^"]*\)".*/\1/p' "$_as" 2>/dev/null | head -n1)"
+  if [ -n "$_ab" ] && [ ! -e "$_ab" ]; then rm -f "$_as" 2>/dev/null || true; fi
   say "✅ 已卸载。" "✅ Uninstalled."
   # 仅交互安装弹窗：被 ENum 安装中心批量调用时 INTERACTIVE=0，否则每卸一个就点一次确定。
   if [ "${USE_GUI:-0}" = "1" ] && [ "${INTERACTIVE:-0}" = "1" ]; then
