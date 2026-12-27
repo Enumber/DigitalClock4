@@ -1,17 +1,16 @@
 #!/bin/bash
 # ============================================================================
-#  Digital Clock 4 · Linux 统一安装/启动入口 (digitalclock4.sh)
+#  Digital Clock 4 · Linux 安装/卸载入口 (digitalclock4.sh)
 #  --------------------------------------------------------------------------
-#  一份脚本两件事：
-#    · 安装/卸载 —— 无参数或带安装开关（--system / --uninstall / …）
-#    · 启动程序 —— 直接运行（无安装开关时）
+#  只管安装和卸载。启动程序由 scripts/digital_clock.sh（打包、make install 用）
+#  或安装后的菜单图标负责。
 #
 #  普通用法：      bash digitalclock4.sh          # 交互式安装
-#  启动用法：      ./digitalclock4.sh [--autostart]  # 启动程序
 #  高级用法(可选)：
 #     bash digitalclock4.sh --system            系统级安装(需管理员)
 #     bash digitalclock4.sh --prefix ~/apps     指定安装位置
 #     bash digitalclock4.sh --no-desktop-icon   只进应用菜单，不在桌面放图标
+#     bash digitalclock4.sh --autostart         同时设置开机自启动
 #     bash digitalclock4.sh --uninstall         卸载
 #     bash digitalclock4.sh --help              查看帮助
 # ============================================================================
@@ -29,71 +28,6 @@ if [ "${1:-}" = "--enum-version" ]; then
   printf 'VERSION=%s\n' "$_ev_version"
   printf 'REPO=%s\n' "$_ev_repo"
   exit 0
-fi
-
-# ── 运行模式判定：如果第一个参数不是安装器开关，则当作"启动"而不是"装程序"
-_dc4_is_install_arg() {
-  case "${1:-}" in
-    --system|--prefix|--prefix=*|--no-desktop-icon|--uninstall|--keep-config|--help|-h|--enum-version) return 0 ;;
-  esac
-  return 1
-}
-
-if [ "$#" -gt 0 ] && ! _dc4_is_install_arg "$1"; then
-  # ── 启动模式：运行时钟程序 ──
-  _is_autostart=0
-  if [ "$1" = "--autostart" ]; then
-    _is_autostart=1
-    shift
-  fi
-
-  this_script=$(readlink -ne "$0")
-  script_path=$(dirname "$this_script")
-
-  export LD_LIBRARY_PATH=$script_path:$LD_LIBRARY_PATH
-
-  # ── 辅助函数：检测 KDE 和 Qt 版本 ──
-  running_on_kde() {
-    [[ "$XDG_CURRENT_DESKTOP" == "KDE" || "$XDG_SESSION_DESKTOP" == "KDE" ]]
-    return $?
-  }
-
-  compare_versions() {
-    lhs=($(echo $1 | tr '.' '\n'))
-    rhs=($(echo $2 | tr '.' '\n'))
-    res=0
-    for ((i=0; i<3; i++)); do
-      [[ $res -ne 0 ]] && break
-      [[ ${lhs[i]} -gt ${rhs[i]} ]] && { res=1; }
-      [[ ${lhs[i]} -lt ${rhs[i]} ]] && { res=-1; }
-    done
-    echo $res
-  }
-
-  has_suitable_system_qt() {
-    required_vers=$(echo $1 | sed 's/\..$/\.0/g')
-    qt_core=$(find /usr/lib* -name libQt5Core.so.5 2> /dev/null)
-    [[ -e "$qt_core" ]] || return $?
-    version=$(ls -1 $qt_core* | grep -Po '\d+\.\d+\.\d+')
-    [[ $(compare_versions $version $required_vers) -ge 0 ]]
-    return $?
-  }
-
-  # ── 处理 autostart 延迟 ──
-  [[ $_is_autostart -ne 0 ]] && sleep 15
-
-  local_qt_core="$script_path/qt/libQt5Core.so.5"
-  if [[ -x "$local_qt_core" ]]; then
-    cd "$script_path"
-    qt_vers=$("$local_qt_core" | grep -Po 'Qt \d+\.\d+\.\d+' | cut -c 3- -)
-    if ! running_on_kde || ! has_suitable_system_qt "$qt_vers"; then
-      export QT_QPA_PLATFORMTHEME=gtk2
-      export LD_LIBRARY_PATH="$script_path/qt:$LD_LIBRARY_PATH"
-    fi
-  fi
-
-  "${this_script/%.sh}" "$@"
-  exit $?
 fi
 
 # ── 以下是安装逻辑（来自原 install.sh）────────────────────────────────────

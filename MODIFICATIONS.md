@@ -303,3 +303,10 @@ after the file picker returns, same as the manual-typing path already does.
   for this fork's own line, tracked independently from here on (bump this file +
   tag releases to match, same convention as the other ENum forks that already have
   one). `install.sh --enum-version` now reports it instead of always returning empty.
+
+## Installer renamed to `digitalclock4.sh` (2026-09-13)
+
+- **`install.sh` is now `digitalclock4.sh`**, with the same options and behaviour. The
+  previous script is kept as `install.sh.legacy` for reference.
+- **Reading typed answers** in the terminal installer now strips a trailing carriage
+  return as intended (2026-10-18).
